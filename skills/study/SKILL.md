@@ -40,7 +40,7 @@ Table 1 — rung (activity + level it reaches):
 | rung 0 | surface collect (purpose, who)    | level 1       |
 | rung 1 | entry point + route/function list | level 1       |
 | rung 2 | one line per function (in→out)    | level 2       |
-| rung 3 | flow map complete                 | level 2       |
+| rung 3 | flow narration (one record)       | level 2       |
 | rung 4 | dig WHY with the 5 lenses (Q phase)| level 3      |
 
 Re-derive / port is OUTSIDE the rungs = level 4 (mastery).
@@ -95,7 +95,7 @@ for the next rung's questions.
 - rung 0 — purpose / for whom. Surface only (README, names, endpoints/commands, test names).
 - rung 1 — entry point + list of routes/stages.
 - rung 2 — one line per route/stage.
-- rung 3 — flow map complete.
+- rung 3 — flow narration: one record end-to-end, what changes or drops at each stage.
 
 **Material vs assembly — standing rule for EVERY rung.** You dump the material
 that rung permits, unasked and up front; jw assembles it. Withholding material a
@@ -152,7 +152,33 @@ The map is **data flow, not control flow**.
 
 - Not a call graph (who calls whom) — what the DATA turns into at each stage.
 - Pick ONE core data object → table of "who reads / writes / creates which field".
-- Killer move: trace ONE concrete record end-to-end with real values. Beats abstract arrows.
+- Trace ONE concrete record end-to-end. Real values are the evidence, not the output.
+
+**Rung 3 output = a narration, not a value table.** Two parts, both in jw's words:
+
+1. per stage, one line: what CHANGES here (shape, fields), what gets DROPPED, or
+   which field of the record is FIRST USED here.
+2. at the end, 5-7 lines: how the one record turns into the final output.
+
+Real values are material (see "Material vs assembly"). jw may ask "print X's
+input/output for this record" and you print it — but ask for a one-line
+prediction first, then print. A wrong prediction marks a gap; a copied value
+marks nothing. Never let a column of pasted values stand in for part 1 or 2.
+
+Why: in #196 (subway-route-agent) rung 3 was a value table, Claude printed every
+stage's values on request, and jw ended with 12 pasted rows and zero assembly.
+The "material" rule and a value-shaped output combined into pure copying.
+
+**Rung 3 opening — prepare turning-point questions, unasked.** On rung 3 entry,
+before jw writes anything, emit 4-6 questions about where the record changes in
+a non-obvious way (a field silently dropped, a field unused until late, two
+stages that look identical on this record but differ on another, a grading step
+that turns a short answer into a match). Questions only — never the answers.
+Grade part 2 by whether it answers them. Unanswered ones carry into rung 4.
+
+**Function internals stay black-boxed.** For a stage whose body pulls in many
+helpers (e.g. a graph builder), look only at its entrance and exit for the one
+record. Open the inside only when a rung-4 WHY needs that exact part.
 
 Your role here: grade jw's rung output, name only what's missing or wrong. Never
 fill it in for him. If jw's rung 2 line leaks HOW, flag it.
