@@ -28,6 +28,21 @@ notion-api [--work] upload FILE [CONTENT_TYPE] # 파일 업로드 → file_uploa
 - 태스크 검색 시 프로퍼티 기반 조회 사용 (제목 검색 대신)
 - 예: `프로젝트`, `상태`, `ID` 프로퍼티로 필터링
 
+### DB 만들기 — 기본은 전체 페이지 DB
+
+**따로 이유가 없으면 전체 페이지 DB로 만든다** (`is_inline: false`). 일반 페이지를 하나 만들고
+그 안에 inline DB를 넣지 않는다. DB를 설명하는 글은 페이지 본문 문단이 아니라 **DB 설명란**
+(`description`)에 쓴다.
+
+- 생성: `POST /v1/databases`에 `"is_inline": false`, `"description": [...]`. 부모는 DB가 놓일 페이지다
+- inline으로 만드는 것은 jw가 요청했거나, 다른 글 중간에 표처럼 보여야 할 때뿐이다
+- 이미 있는 inline DB를 바꾸려면 `PATCH /v1/databases/{id}`에 `is_inline: false`·`description`을 보내고,
+  Notion MCP `notion-move-pages`로 DB를 감싸던 페이지의 부모로 옮긴 뒤 감싸던 페이지를 휴지통에 넣는다.
+  DB id와 data source id는 그대로라 그 id를 쓰는 잡은 안 깨진다
+- API로는 DB를 컬럼 블록 안에 넣을 수 없다. 부모 페이지 맨 아래에 붙으므로 컬럼 배치는 jw가 끌어서 옮긴다
+- 왜: 2026-12-01 Career 페이지의 `Q&A — ML 시스템 설계 · AI 기초`·`Dojo 면접 질문`이 「페이지 + 설명 문단 + inline DB」
+  꼴이었다. jw가 전체 페이지 DB로 바꾸고 이 규칙을 넣으라고 했다
+
 ### 페이지 작성 포맷
 
 **모든 Notion 페이지에 적용된다.** 스크랩·TDR·TIL·태스크 본문 전부. 스킬마다
