@@ -116,6 +116,20 @@ rung 2 "one line" = input→output ONLY. HOW is banned.
   ② return shape ③ matching test name
 - "how does it work" is not written here — that comes later, in the question phase.
 
+**Stage-shaped repos (CLI, batch, ingest pipelines) — input is NOT the parameter list.**
+The `[verb] [path]` form fits web routes. For a pipeline stage, use
+`[stage] → takes ____ (from where), leaves/returns ____ (where)` and define:
+
+- input = everything the stage pulls in from outside: CLI args (`--months`), API
+  responses, tables it reads, files it reads. Some of these are not parameters
+  at all (a stage that reads a DB table it was never passed).
+- NOT input: connection/injection params opened for tests (`client`, `engine`,
+  `sleep`, `session`). They carry nothing in domain terms.
+- output = what it returns, or the tables/files it writes ("leaves X in Y").
+
+Why: in #194 (cheongyak-rag) the rung 2 material was signatures only, so jw read
+"input" as `main()`'s parameters and the grader had to redefine it mid-rung.
+
 **Rung 1 opening — dump the material up front, unasked.** On rung 1 entry (fresh
 or resumed), before asking anything, emit in one message:
 
@@ -135,7 +149,10 @@ resumed), before asking anything, emit in one message:
 1. handler signatures — `def` lines only (name, params, return annotation). Body excluded.
 2. every request/response model in those signatures, expanded to field names + types.
    Recurse one level into nested models. Field-level comments allowed; no logic.
-3. the blank template to fill:
+   For a stage-shaped repo, instead list per stage the external sources it reads
+   and the sinks it writes: API endpoint, tables, files, CLI args with defaults.
+   Names and locations only, no logic.
+3. the blank template to fill (stage-shaped: the form above):
 
        [verb] [path]  → takes ____, returns ____   (one line per route/stage)
 
@@ -182,6 +199,26 @@ record. Open the inside only when a rung-4 WHY needs that exact part.
 
 Your role here: grade jw's rung output, name only what's missing or wrong. Never
 fill it in for him. If jw's rung 2 line leaks HOW, flag it.
+
+**Pass bar — resubmit only for gaps that would bend the next rung.** Split every
+finding into two:
+
+- **blocks** — wrong or missing in a way that makes the next rung's questions go
+  wrong: wrong data source, wrong table/file written, wrong order, a stage
+  confused with another. jw fixes these and resubmits.
+- **note** — true but irrelevant to any rung-4 WHY: run-summary/log files
+  (`--out` JSON), default values, wording that is loose but not misleading.
+  Write one line under "참고"; it never blocks passing.
+
+No blocks → the rung passes, even with notes. Say so in the first line.
+
+**Same line fails twice → show one contrast example from outside this repo**
+(e.g. a parcel sorting center), with ✗ and ✓ lines side by side. Still never
+write jw's line for him.
+
+Why: in #194 (cheongyak-rag) rung 0 took 3 submissions, rung 1 took 6, and rung 2's
+first line took 3 — partly because a missing run-summary JSON was graded like a
+wrong data source.
 
 ## Question making (rung 3→4)
 
