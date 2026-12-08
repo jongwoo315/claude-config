@@ -4,7 +4,12 @@
 # 새로 고쳐야 하는 경우: brew·cargo·npm 등으로 따로 설치한 도구가 생겼을 때 → 4) 에 줄을 더한다.
 
 echo "### 0) Claude Code 본체 (builtin 플러그인 포함)"
-claude update
+# brew cask로 깔았으면 brew로 올린다 — claude update는 brew 설치본을 직접 올리지 않는다
+if brew list --cask claude-code@latest >/dev/null 2>&1; then
+  brew upgrade --cask claude-code@latest
+else
+  claude update
+fi
 
 echo "### 1) 마켓플레이스"
 claude plugin marketplace update
