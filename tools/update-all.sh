@@ -6,7 +6,9 @@
 echo "### 0) Claude Code 본체 (builtin 플러그인 포함)"
 # brew cask로 깔았으면 brew로 올린다 — claude update는 brew 설치본을 직접 올리지 않는다
 if brew list --cask claude-code@latest >/dev/null 2>&1; then
-  brew upgrade --cask claude-code@latest
+  # quarantine이 붙은 새 바이너리는 첫 실행에서 Gatekeeper에 막혀 멈춘다 — 다음 claude 호출 전에 뗀다
+  brew upgrade --cask claude-code@latest &&
+    xattr -dr com.apple.quarantine /opt/homebrew/Caskroom/claude-code@latest
 else
   claude update
 fi
