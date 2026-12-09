@@ -3,6 +3,13 @@
 **Notion REST 호출은 `"$HOME/.claude/tools/notion-api/notion-api"`로만 한다.** `curl`로 직접
 부르지 않는다. API 버전과 키 고르기는 도구가 정한다.
 
+**페이지·블록을 읽고 쓰는 것은 `notion-api`로만 한다.** Notion MCP는 `notion-api`로 안 되는
+일(DB 이동, 아래 §DB 만들기)에만 쓴다.
+
+- 왜: MCP는 JSON이 아니라 Notion식 마크다운을 받아서 아래 §페이지 작성 포맷의 JSON 값이 그대로
+  안 맞는다. 2026-12-09 cheongyak-rag 세션이 MCP로 h3를 쓰다가 `{color="gray_bg"}`가 제목 글자로
+  들어가고 회색 배경이 빠졌다
+
 ```bash
 notion-api [--work] METHOD /v1/PATH [BODY|-]   # BODY = JSON 파일 경로, - 는 stdin
 notion-api [--work] ds DATABASE_ID             # data source id 출력
