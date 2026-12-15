@@ -95,7 +95,7 @@ for the next rung's questions.
 - rung 0 — purpose / for whom. Surface only (README, names, endpoints/commands, test names).
 - rung 1 — entry point + list of routes/stages.
 - rung 2 — one line per route/stage.
-- rung 3 — flow narration: one record end-to-end, what changes or drops at each stage.
+- rung 3 — flow narration: one record end-to-end, stopping only at the 3-4 places where it changes or drops.
 
 **Material vs assembly — standing rule for EVERY rung.** You dump the material
 that rung permits, unasked and up front; jw assembles it. Withholding material a
@@ -171,31 +171,37 @@ The map is **data flow, not control flow**.
 - Pick ONE core data object → table of "who reads / writes / creates which field".
 - Trace ONE concrete record end-to-end. Real values are the evidence, not the output.
 
-**Rung 3 output = a narration, not a value table.** Two parts, both in jw's words:
+**Rung 3 = 3-4 stops on one record, then a narration.** Not one line per function:
+that repeats rung 2.
 
-1. per stage, one line: what CHANGES here (shape, fields), what gets DROPPED, or
-   which field of the record is FIRST USED here.
-2. at the end, 5-7 lines: how the one record turns into the final output.
+1. **Claude picks the stops, unasked.** Run the one record and pick the 3-4 places
+   where its values change or get dropped, preferring the non-obvious ones (a field
+   silently dropped, model output overwritten by code, two stages that look identical
+   on this record but differ on another). Give `file:line` for each. Never say what
+   happens there.
+2. **At each stop jw answers three questions in his own words, then you print the
+   real value.**
+   - Where did this value come from?
+   - What gets dropped or overwritten here, and what happens after that?
+   - What is the result for this record? (prediction)
+3. **jw writes 5-7 lines**: how the one record turns into the final output. Grade it
+   by whether it covers the stops. Unanswered questions carry into rung 4.
 
-Real values are material (see "Material vs assembly"). jw may ask "print X's
-input/output for this record" and you print it — but ask for a one-line
-prediction first, then print. A wrong prediction marks a gap; a copied value
-marks nothing. Never let a column of pasted values stand in for part 1 or 2.
+Real values are material (see "Material vs assembly"): you run the stages and print
+them, jw never traces values by hand. Print only after the prediction. A wrong
+prediction marks a gap; a copied value marks nothing. A column of pasted values never
+stands in for step 2 or 3. "Field X is first used here" is not an answer to step 2.
 
-Why: in #196 (subway-route-agent) rung 3 was a value table, Claude printed every
-stage's values on request, and jw ended with 12 pasted rows and zero assembly.
-The "material" rule and a value-shaped output combined into pure copying.
-
-**Rung 3 opening — prepare turning-point questions, unasked.** On rung 3 entry,
-before jw writes anything, emit 4-6 questions about where the record changes in
-a non-obvious way (a field silently dropped, a field unused until late, two
-stages that look identical on this record but differ on another, a grading step
-that turns a short answer into a match). Questions only — never the answers.
-Grade part 2 by whether it answers them. Unanswered ones carry into rung 4.
+Why: in #196 (subway-route-agent) rung 3 was a value table and jw ended with 12 pasted
+rows and zero assembly. In #194 (cheongyak-rag) it was one line per function, and the
+lines came out close to rung 2's. What was new came out only after asking where a value
+came from and what happens when it is dropped (`present_in_chunks`: the labels are the
+LLM's citations).
 
 **Function internals stay black-boxed.** For a stage whose body pulls in many
 helpers (e.g. a graph builder), look only at its entrance and exit for the one
-record. Open the inside only when a rung-4 WHY needs that exact part.
+record. Open the inside only at a picked rung 3 stop, or when a rung-4 WHY needs that
+exact part.
 
 Your role here: grade jw's rung output, name only what's missing or wrong. Never
 fill it in for him. If jw's rung 2 line leaks HOW, flag it.
